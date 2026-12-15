@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Tree V17.6</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 20%,#123a5c,#06101f 70%);color:#fff;font-family:system-ui,sans-serif;text-align:center;overflow:hidden}
+.tree{font-size:clamp(18px,4vw,34px);line-height:1.15;white-space:pre;color:#2ecc71;text-shadow:0 0 12px #2ecc7188}
+.star{color:#ffd700;font-size:1.4em}.trunk{color:#a0522d}h1{font-size:20px;letter-spacing:.1em}
+.snow{position:fixed;inset:0;pointer-events:none}.snow i{position:absolute;top:-10px;color:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}</style></head>
+<body><div class="snow" id="s"></div><main><div class="tree" id="t"></div><h1>🎄 Merry Christmas · V17.6</h1></main>
+<script>
+let lines=['<span class="star">★</span>'];
+for(let i=0;i<9;i++)lines.push('*'.repeat(2*i+1));
+lines.push('<span class="trunk">|||</span>','<span class="trunk">|||</span>');
+document.getElementById('t').innerHTML=lines.join('\n');
+let s=document.getElementById('s');
+for(let i=0;i<80;i++){let e=document.createElement('i');e.textContent='❄';e.style.left=Math.random()*100+'vw';e.style.animationDuration=(4+Math.random()*6)+'s';e.style.animationDelay=(-Math.random()*8)+'s';e.style.fontSize=(8+Math.random()*14)+'px';s.appendChild(e)}
+</script></body></html>
